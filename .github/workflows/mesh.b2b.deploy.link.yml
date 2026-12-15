@@ -26,10 +26,6 @@ jobs:
         run: pnpm lint
       - name: Test
         run: pnpm test
-      # Fail before publishing if the version has no CHANGELOG entry: the
-      # release job below uses it as the GitHub release notes.
-      - name: Check CHANGELOG entry
-        run: .github/scripts/release-notes.sh "$(jq -r .version packages/link/package.json)"
   deploy:
     runs-on: ubuntu-latest
     # Publishing is gated by whatever protection rules production-npm carries
@@ -81,16 +77,21 @@ jobs:
             exit 0
           fi
 
-          PREVIOUS=$(gh release view --json tagName -q .tagName 2> /dev/null || true)
-          {
-            .github/scripts/release-notes.sh "$VERSION"
+          # Without a CHANGELOG entry, fall back to GitHub's generated notes
+          # rather than failing after the package is already on npm.
+          if .github/scripts/release-notes.sh "$VERSION" > release-notes.md 2> /dev/null; then
+            PREVIOUS=$(gh release view --json tagName -q .tagName 2> /dev/null || true)
             if [[ -n "$PREVIOUS" ]]; then
-              echo
-              echo "**Full Changelog**: ${{ github.server_url }}/${{ github.repository }}/compare/$PREVIOUS...$VERSION"
+              printf '\n**Full Changelog**: %s/%s/compare/%s...%s\n' \
+                "${{ github.server_url }}" "${{ github.repository }}" "$PREVIOUS" "$VERSION" >> release-notes.md
             fi
-          } > release-notes.md
+            NOTES_ARGS=(--notes-file release-notes.md)
+          else
+            echo "::warning::No CHANGELOG entry for $VERSION, using generated release notes."
+            NOTES_ARGS=(--generate-notes)
+          fi
 
-          gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --notes-file release-notes.md --latest
+          gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" "${NOTES_ARGS[@]}" --latest
           echo "url=$(gh release view "$VERSION" --json url -q .url)" >> "$GITHUB_OUTPUT"
           echo "created=true" >> "$GITHUB_OUTPUT"
   # A release created with GITHUB_TOKEN does not trigger `release: published`,

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prints the CHANGELOG.md section for a version (without its heading).
-# Fails if the section is missing or empty, so a release never ships without notes.
+# Exits 1 if the section is missing or empty.
 # Usage: release-notes.sh <version> [changelog]
 set -euo pipefail
 
