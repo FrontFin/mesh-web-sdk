@@ -52,17 +52,15 @@ jobs:
       # The publish itself is still `npm publish` from dist/, so this stays.
       - run: npm install -g npm@11.5.1 --ignore-scripts
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      # On a re-run (same commit), skip when this version is already on npm, so
-      # "Re-run all jobs" after a failed release job gets through to it. A fresh
-      # run still fails on an already published version (a missing bump).
-      # `npm view` prints nothing for a version that isn't published.
-      - env:
-          RUN_ATTEMPT: ${{ github.run_attempt }}
-        run: |
+      # Skip when this version is already on npm from this same commit (npm
+      # records it as gitHead), so a re-run after a failed release job gets
+      # through to it. From any other commit, `npm publish` still fails, as it
+      # should for a missing bump. `npm view` prints nothing for an unpublished version.
+      - run: |
           cd packages/link
           VERSION=$(jq -r .version package.json)
-          if [[ "$RUN_ATTEMPT" -gt 1 && "$(npm view "@meshconnect/web-link-sdk@$VERSION" version 2> /dev/null)" == "$VERSION" ]]; then
-            echo "::notice::@meshconnect/web-link-sdk@$VERSION is already on npm, skipping publish."
+          if [[ "$(npm view "@meshconnect/web-link-sdk@$VERSION" gitHead 2> /dev/null)" == "$GITHUB_SHA" ]]; then
+            echo "::notice::@meshconnect/web-link-sdk@$VERSION is already on npm from $GITHUB_SHA, skipping publish."
           else
             pnpm run publish:npm
           fi
