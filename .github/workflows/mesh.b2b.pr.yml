@@ -19,12 +19,18 @@ on:
       - 'pnpm-lock.yaml'
       - 'lerna.json'
       - '.npmrc'
+permissions:
+  contents: read # SR-20: read-only
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      # A PR that bumps the Link version must add its CHANGELOG.md section: the
+      # deploy uses it as the GitHub release notes (see the bump-version skill).
+      - name: Check CHANGELOG entry
+        run: .github/scripts/release-notes.sh "$(jq -r .version packages/link/package.json)" > /dev/null
       # Must precede setup-node: `cache: pnpm` shells out to `pnpm store path`
       - name: Setup pnpm
         uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10

@@ -3,6 +3,17 @@ name: Post release announcements
 on:
   release:
     types: [published]
+  workflow_call:
+    inputs:
+      tag_name:
+        type: string
+        required: true
+      html_url:
+        type: string
+        required: true
+
+permissions:
+  contents: read # SR-20: read-only
 
 jobs:
   run:
@@ -28,7 +39,7 @@ jobs:
               - type: "header"
                 text:
                   type: "plain_text"
-                  text: ":react: Web SDK Release: ${{ github.event.release.tag_name}}"
+                  text: ":react: Web SDK Release: ${{ inputs.tag_name || github.event.release.tag_name }}"
                   emoji: true
               - type: "section"
                 text:
@@ -37,4 +48,4 @@ jobs:
               - type: "section"
                 text:
                   type: "mrkdwn"
-                  text: "<!subteam^S091246FEDR> view release on <${{ github.event.release.html_url }}|${{ github.repository }}>"
+                  text: "<!subteam^S091246FEDR> view release on <${{ inputs.html_url || github.event.release.html_url }}|${{ github.repository }}>"
