@@ -52,7 +52,17 @@ jobs:
       # The publish itself is still `npm publish` from dist/, so this stays.
       - run: npm install -g npm@11.5.1 --ignore-scripts
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: cd packages/link && pnpm run publish:npm
+      # Skip when this version is already on npm, so "Re-run all jobs" after a
+      # failed release job gets through to it. `npm view` prints nothing for a
+      # version that isn't published.
+      - run: |
+          cd packages/link
+          VERSION=$(jq -r .version package.json)
+          if [[ "$(npm view "@meshconnect/web-link-sdk@$VERSION" version 2> /dev/null)" == "$VERSION" ]]; then
+            echo "::notice::@meshconnect/web-link-sdk@$VERSION is already on npm, skipping publish."
+          else
+            pnpm run publish:npm
+          fi
   release:
     runs-on: ubuntu-latest
     needs:

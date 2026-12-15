@@ -20,7 +20,7 @@ PRs to `main` check that the version in `package.json` has a CHANGELOG entry, so
 The workflow publishes to npm, creates the `X.Y.Z` tag and GitHub release from the CHANGELOG entry, and posts in Slack.
 
 > [!NOTE]
-> If the workflow fails after publishing to npm, use **Re-run failed jobs**. Re-running all jobs tries to publish the same version again, which npm refuses.
+> If the workflow fails after publishing to npm, just re-run it. The deploy skips publishing a version that is already on npm.
 
 [semver]: https://semver.org/
 [keep-a-changelog]: https://keepachangelog.com/en/1.1.0/

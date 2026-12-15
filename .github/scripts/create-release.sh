@@ -37,6 +37,15 @@ else
   NOTES_ARGS=(--generate-notes)
 fi
 
+# gh release create reuses an existing tag and ignores --target, so a stale
+# tag would attach the release to a different commit than the one published.
+# The ^{} line (annotated tags) is listed last and holds the commit.
+TAG_SHA=$(git ls-remote --tags origin "refs/tags/$VERSION" "refs/tags/$VERSION^{}" | tail -n 1 | cut -f 1)
+if [[ -n "$TAG_SHA" && "$TAG_SHA" != "$GITHUB_SHA" ]]; then
+  echo "::error::Tag $VERSION already exists on $TAG_SHA, not on the published commit $GITHUB_SHA."
+  exit 1
+fi
+
 gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" "${NOTES_ARGS[@]}" --latest
-echo "url=$(gh release view "$VERSION" --json url -q .url)" >> "$GITHUB_OUTPUT"
 echo "created=true" >> "$GITHUB_OUTPUT"
+echo "url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$VERSION" >> "$GITHUB_OUTPUT"

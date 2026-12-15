@@ -14,8 +14,8 @@ Publishing, the git tag and the GitHub release are not done here. After the PR m
 
 ## Steps
 
-1. **Find the changes.** Take the last release tag (`git fetch --tags && git tag --sort=-v:refname | head -1`) and list what changed since then in `packages/link`, plus the current diff:
-   `git log --oneline <tag>..HEAD -- packages/link` and `git diff main -- packages/link`.
+1. **Find the changes.** Fetch first (`git fetch --tags origin main`), then take the last release tag (`git tag --sort=-v:refname | head -1`) and list what changed since then in `packages/link`, plus the current diff:
+   `git log --oneline <tag>..HEAD -- packages/link` and `git diff origin/main -- packages/link`.
    Also include anything listed under `## [Unreleased]` in the CHANGELOG.
 
 2. **Pick the bump** (semver; the user can override):
