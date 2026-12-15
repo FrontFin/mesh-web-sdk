@@ -1,5 +1,8 @@
 name: B2B Web SDK - Test & Deploy Link
 on: workflow_dispatch
+# Read-only by default (SR-20). Jobs that need more set their own permissions.
+permissions:
+  contents: read
 jobs:
   build-and-test:
     runs-on: ubuntu-latest

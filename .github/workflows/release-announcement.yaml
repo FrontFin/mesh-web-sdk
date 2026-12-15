@@ -12,6 +12,9 @@ on:
         type: string
         required: true
 
+permissions:
+  contents: read # SR-20: read-only
+
 jobs:
   run:
     runs-on: ubuntu-latest

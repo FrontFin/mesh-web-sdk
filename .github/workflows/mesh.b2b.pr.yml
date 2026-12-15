@@ -19,6 +19,8 @@ on:
       - 'pnpm-lock.yaml'
       - 'lerna.json'
       - '.npmrc'
+permissions:
+  contents: read # SR-20: read-only
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
