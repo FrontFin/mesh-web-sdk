@@ -33,29 +33,23 @@ linkWorkspacePackages: true
 # placeholders. Keep this list complete.
 allowBuilds:
   esbuild: true # postinstall: fetches/links the platform binary (via vite)
-  nx: true # postinstall (via lerna 9)
   bufferutil: true # node-gyp-build; optional dep of rpc-websockets
   utf-8-validate: true # node-gyp-build; optional dep of rpc-websockets
+  nx: set this to true or false
 
 # --- Security pins, migrated 1:1 from the "resolutions" field in package.json ---
 # pnpm 11 does not read "resolutions" (nor the "pnpm" field) from package.json,
 # so these must live here or they are silently dropped.
 overrides:
-  # These two were "@typescript-eslint/**/<pkg>" under yarn. pnpm has no `**`
-  # glob - its only nesting selector is parent>child and matches the direct
-  # parent only. Scoping by version range instead pins the affected 9.x / 2.x
-  # lines while leaving the minimatch 3.x chain that eslint 7 and glob 7 need.
+  # pnpm has no `**` glob, so these are scoped by version range, leaving the
+  # minimatch 3.x chain that eslint 7 and glob 7 need.
+  # PRG-2116: minimatch >=7.4.0 <=11.0.7 (escape() mismatch) has no 9.x fix.
+  # 9.x comes via @typescript-eslint and glob 10; both only use the named
+  # `minimatch` export and Minimatch class, unchanged in 11.
   'minimatch@9': '11.0.19'
-  # PRG-2116: minimatch >=7.4.0 <=11.0.7 (escape() mismatch) has no 9.x/10.x fix.
-  # 9.x comes via @typescript-eslint, 10.x via lerna/nx/arborist; both only use
-  # the named `minimatch` export and Minimatch class, unchanged in 11.
-  'minimatch@10': '11.0.19'
-  # 2.0.3 (carried over from yarn) is itself vulnerable: >=2.0.0 <2.1.4 is a DoS
-  # via unbounded intermediate arrays. The 5.x line has its own advisory
-  # (>=4.0.0 <5.0.9) and arrives via the lerna -> nx -> glob 11 chain, which the
-  # old `@typescript-eslint/**/…` selector never covered.
+  # The 5.x line has its own advisory (>=4.0.0 <5.0.9) and arrives via
+  # minimatch 11.
   'brace-expansion@1': '1.1.21'
-  'brace-expansion@2': '2.1.7'
   'brace-expansion@5': '5.0.12'
   'flatted': '3.4.2'
   'handlebars': '4.7.10'
@@ -68,7 +62,7 @@ overrides:
   # vulnerable themselves. Both stay within vite's `postcss: ^8.5.3` requirement.
   'postcss': '8.5.26'
   'nanoid': '3.3.18'
-  # New pin: lerna/cosmiconfig and swagger-typescript-api pull js-yaml 4.1.x, which
+  # New pin: swagger-typescript-api pulls js-yaml 4.1.x, which
   # has several DoS/prototype-pollution advisories fixed in 4.3.1.
   'js-yaml@3': '3.15.2'
   'js-yaml@4': '4.3.2'
@@ -76,33 +70,19 @@ overrides:
   # moderate advisory. jayson consumes it as `require('uuid').v4`, a named export
   # v11 still provides in CJS, so the cross-major override is safe here.
   'uuid': '11.1.1'
-  'lodash': '4.18.1'
   # <3.1.5 is host confusion (backslash authority / IDN canonicalisation).
   'fast-uri': '3.1.9'
   'follow-redirects': '1.16.2'
-  # <=10.3.0 decodes leading-zero octets as decimal (SSRF/ACL bypass surface).
-  'ip-address': '10.7.6'
   '@babel/plugin-transform-modules-systemjs': '7.29.7'
   '@tootallnate/once': '2.0.1'
   'form-data': '4.0.6'
-  'tmp': '0.2.7'
-  # <=7.5.18 is a critical decompression/parse DoS; <=7.5.20 adds uncontrolled
-  # recursion. 7.5.16 was carried over from yarn and predates both.
-  'tar': '7.5.22'
   # PRG-894: Dependabot alerts on transitive deps. dompurify arrives via
-  # swagger-typescript-api -> yummies (node-api codegen, not shipped); undici 6
-  # via node-gyp; the rest via lerna/nx and the vite/postcss chain.
+  # swagger-typescript-api -> yummies (node-api codegen, not shipped); the rest
+  # via the vite/postcss chain.
   'dompurify': '3.5.2'
-  'undici@6': '6.29.1'
-  'nx': '22.7.12'
-  'smol-toml': '1.9.0'
   'source-map-js': '1.2.2'
-  'postcss-selector-parser': '7.1.7'
-  # PRG-2116: Dependabot alerts on transitive deps. cross-spawn via eslint 7 and
-  # lerna; ws 7 via jayson (solana), ws 8 via rpc-websockets and jsdom; glob 13
-  # via lerna's npm internals (ignore patterns lacked the braceExpandMax limit,
-  # fixed in 14.0.6, same API).
+  # PRG-2116: Dependabot alerts on transitive deps. cross-spawn via eslint 7;
+  # ws 7 via jayson (solana), ws 8 via rpc-websockets and jsdom.
   'cross-spawn': '7.1.2'
   'ws@7': '7.5.16'
   'ws@8': '8.23.4'
-  'glob@13': '14.0.9'
