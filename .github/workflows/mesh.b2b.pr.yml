@@ -17,7 +17,6 @@ on:
       - 'package.json'
       - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
-      - 'lerna.json'
       - '.npmrc'
 permissions:
   contents: read # SR-20: read-only

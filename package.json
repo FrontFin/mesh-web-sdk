@@ -16,22 +16,21 @@
     "eslint-config-prettier": "^8.1.0",
     "eslint-plugin-import": "^2.22.1",
     "eslint-plugin-prettier": "^3.4.0",
-    "lerna": "^9.0.7",
     "prettier": "^2.2.1",
     "rimraf": "^5.0.10",
     "typescript": "^5.0.4"
   },
   "scripts": {
-    "typecheck": "lerna run typecheck",
-    "lint": "lerna run lint",
-    "build": "lerna run build",
-    "test": "lerna run test",
-    "test:updateSnapshots": "lerna run test -- -u",
-    "test:cov": "lerna run test:cov",
-    "lint:fix": "lerna run lint -- --fix",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "pnpm -r run lint",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "test:updateSnapshots": "pnpm -r run test -u",
+    "test:cov": "pnpm -r run test:cov",
+    "lint:fix": "pnpm -r run lint --fix",
     "start:demo": "cd examples/react-example && pnpm run start",
     "updateApi": "cd packages/node-api && pnpm run updateApi",
-    "publish:npm": "lerna run publish:npm",
+    "publish:npm": "pnpm -r run publish:npm",
     "postinstall": "cd packages/link && pnpm run updateVersion"
   }
 }
