@@ -45,7 +45,11 @@ overrides:
   # glob - its only nesting selector is parent>child and matches the direct
   # parent only. Scoping by version range instead pins the affected 9.x / 2.x
   # lines while leaving the minimatch 3.x chain that eslint 7 and glob 7 need.
-  'minimatch@9': '9.0.9'
+  'minimatch@9': '11.0.19'
+  # PRG-2116: minimatch >=7.4.0 <=11.0.7 (escape() mismatch) has no 9.x/10.x fix.
+  # 9.x comes via @typescript-eslint, 10.x via lerna/nx/arborist; both only use
+  # the named `minimatch` export and Minimatch class, unchanged in 11.
+  'minimatch@10': '11.0.19'
   # 2.0.3 (carried over from yarn) is itself vulnerable: >=2.0.0 <2.1.4 is a DoS
   # via unbounded intermediate arrays. The 5.x line has its own advisory
   # (>=4.0.0 <5.0.9) and arrives via the lerna -> nx -> glob 11 chain, which the
@@ -58,7 +62,7 @@ overrides:
   'axios': '1.20.0'
   'bn.js': '5.2.3'
   'esbuild': '0.25.12'
-  'vite': '6.4.4'
+  'vite': '6.4.5'
   'rollup': '4.62.0'
   # Refreshed while migrating: the previous pins (8.5.15 / 3.3.12) had since become
   # vulnerable themselves. Both stay within vite's `postcss: ^8.5.3` requirement.
@@ -88,9 +92,17 @@ overrides:
   # PRG-894: Dependabot alerts on transitive deps. dompurify arrives via
   # swagger-typescript-api -> yummies (node-api codegen, not shipped); undici 6
   # via node-gyp; the rest via lerna/nx and the vite/postcss chain.
-  'dompurify': '3.4.17'
+  'dompurify': '3.5.2'
   'undici@6': '6.29.1'
   'nx': '22.7.12'
   'smol-toml': '1.9.0'
   'source-map-js': '1.2.2'
   'postcss-selector-parser': '7.1.7'
+  # PRG-2116: Dependabot alerts on transitive deps. cross-spawn via eslint 7 and
+  # lerna; ws 7 via jayson (solana), ws 8 via rpc-websockets and jsdom; glob 13
+  # via lerna's npm internals (ignore patterns lacked the braceExpandMax limit,
+  # fixed in 14.0.6, same API).
+  'cross-spawn': '7.1.2'
+  'ws@7': '7.5.16'
+  'ws@8': '8.23.4'
+  'glob@13': '14.0.9'
