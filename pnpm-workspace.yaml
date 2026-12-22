@@ -35,7 +35,6 @@ allowBuilds:
   esbuild: true # postinstall: fetches/links the platform binary (via vite)
   bufferutil: true # node-gyp-build; optional dep of rpc-websockets
   utf-8-validate: true # node-gyp-build; optional dep of rpc-websockets
-  nx: set this to true or false
 
 # --- Security pins, migrated 1:1 from the "resolutions" field in package.json ---
 # pnpm 11 does not read "resolutions" (nor the "pnpm" field) from package.json,
