@@ -55,7 +55,7 @@ overrides:
   'axios': '1.20.0'
   'bn.js': '5.2.3'
   'esbuild': '0.25.12'
-  'vite': '6.4.5'
+  'vite': '6.4.6'
   'rollup': '4.62.0'
   # Refreshed while migrating: the previous pins (8.5.15 / 3.3.12) had since become
   # vulnerable themselves. Both stay within vite's `postcss: ^8.5.3` requirement.
@@ -90,3 +90,8 @@ overrides:
   'cross-spawn': '7.1.2'
   'ws@7': '7.5.16'
   'ws@8': '8.23.4'
+  # parse5 7.x has no fix for the low-surrogate DoS (>=7.0.0 <8.1.1). It only
+  # comes via jsdom 20 (jest-environment-jsdom, tests only). parse5 8 is
+  # ESM-only; jsdom's require() of it works because Node >=22.12 can require
+  # ES modules.
+  'parse5@7': '8.1.1'
