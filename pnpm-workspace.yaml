@@ -82,7 +82,12 @@ overrides:
   'dompurify': '3.5.2'
   'source-map-js': '1.2.2'
   # PRG-2116: Dependabot alerts on transitive deps. cross-spawn via eslint 7;
-  # ws 7 via jayson (solana), ws 8 via rpc-websockets and jsdom.
+  # ws 7 via jayson, ws 8 via rpc-websockets and jsdom.
+  # Unlike the rest, ws is a runtime dependency of the published Link SDK
+  # (@meshconnect/uwc-bridge-parent -> @solana/web3.js -> jayson/rpc-websockets).
+  # These overrides only fix this repo's lockfile, not SDK consumers'. Their
+  # declared ranges (jayson ws ^7.5.10, rpc-websockets ws ^8.5.0) already allow
+  # the patched versions, so consumers get them on a fresh resolve.
   'cross-spawn': '7.1.2'
   'ws@7': '7.5.16'
   'ws@8': '8.23.4'
