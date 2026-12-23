@@ -1,5 +1,4 @@
 /**
- * @jest-environment jsdom
  * @jest-environment-options {"url": "https://merchant.example/checkout"}
  */
 import { createLink } from './Link'

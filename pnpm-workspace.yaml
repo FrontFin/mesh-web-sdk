@@ -35,6 +35,9 @@ allowBuilds:
   esbuild: true # postinstall: fetches/links the platform binary (via vite)
   bufferutil: true # node-gyp-build; optional dep of rpc-websockets
   utf-8-validate: true # node-gyp-build; optional dep of rpc-websockets
+  # Via jest-haste-map (jest 30). The script only builds from source when
+  # npm_config_build_from_source=true; the prebuilt binary is an optional dep.
+  '@parcel/watcher': false
 
 # --- Security pins, migrated 1:1 from the "resolutions" field in package.json ---
 # pnpm 11 does not read "resolutions" (nor the "pnpm" field) from package.json,
@@ -90,8 +93,3 @@ overrides:
   'cross-spawn': '7.1.2'
   'ws@7': '7.5.16'
   'ws@8': '8.23.4'
-  # parse5 7.x has no fix for the low-surrogate DoS (>=7.0.0 <8.1.1). It only
-  # comes via jsdom 20 (jest-environment-jsdom, tests only). parse5 8 is
-  # ESM-only; jsdom's require() of it works because Node >=22.12 can require
-  # ES modules.
-  'parse5@7': '8.1.1'
