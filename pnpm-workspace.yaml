@@ -35,6 +35,9 @@ allowBuilds:
   esbuild: true # postinstall: fetches/links the platform binary (via vite)
   bufferutil: true # node-gyp-build; optional dep of rpc-websockets
   utf-8-validate: true # node-gyp-build; optional dep of rpc-websockets
+  # Via jest-haste-map (jest 30). The script only builds from source when
+  # npm_config_build_from_source=true; the prebuilt binary is an optional dep.
+  '@parcel/watcher': false
 
 # --- Security pins, migrated 1:1 from the "resolutions" field in package.json ---
 # pnpm 11 does not read "resolutions" (nor the "pnpm" field) from package.json,
@@ -55,7 +58,7 @@ overrides:
   'axios': '1.20.0'
   'bn.js': '5.2.3'
   'esbuild': '0.25.12'
-  'vite': '6.4.5'
+  'vite': '6.4.6'
   'rollup': '4.62.0'
   # Refreshed while migrating: the previous pins (8.5.15 / 3.3.12) had since become
   # vulnerable themselves. Both stay within vite's `postcss: ^8.5.3` requirement.

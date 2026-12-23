@@ -43,7 +43,7 @@ const ESM_DEPS = [
 
 module.exports = {
   preset: 'ts-jest',
-  testEnvironment: 'jsdom',
+  testEnvironment: './jest.environment.cjs',
   setupFiles: ['./jest.setup.ts'],
   testPathIgnorePatterns: ['/node_modules/', '/dist/'],
   coverageDirectory: './coverage',
