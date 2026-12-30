@@ -37,6 +37,14 @@ describe('Test style utils', () => {
     expect(getLinkTheme('https://some.domain?th=system')).toBe('system')
   })
 
+  test('getLinkTheme falls back to the backup widget theme param', () => {
+    expect(getLinkTheme('https://some.domain?theme=dark')).toBe('dark')
+    expect(getLinkTheme('https://some.domain?theme=light')).toBe('light')
+    expect(getLinkTheme('https://some.domain?th=light&theme=dark')).toBe(
+      'light'
+    )
+  })
+
   test('getLinkTheme ignores missing, unknown and unparsable values', () => {
     expect(getLinkTheme('https://some.domain')).toBeUndefined()
     expect(getLinkTheme('https://some.domain?th=blue')).toBeUndefined()

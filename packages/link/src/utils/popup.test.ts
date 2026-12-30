@@ -87,6 +87,12 @@ describe('Popup tests', () => {
       expect(text).not.toContain('prefers-color-scheme')
     })
 
+    test('backup widget theme param is honoured', () => {
+      const text = css('https://some.domain?theme=dark')
+      expect(text).toContain('background: #111318;')
+      expect(text).not.toContain('#f7f8fc')
+    })
+
     test('light theme paints the inset area light only', () => {
       const text = css('https://some.domain?th=light')
       expect(text).toContain('background: #f7f8fc;')

@@ -17,12 +17,14 @@ export function getNumber(def: number, value?: number): number {
 export type LinkTheme = 'dark' | 'light' | 'system'
 
 /**
- * The Link UI theme carried in the iframe URL's `th` param (set by the host's
- * `theme` option, or minted into the token). Anything else is `undefined`.
+ * The Link UI theme carried in the iframe URL: `th` on Link URLs (the host's
+ * `theme` option, or minted into the token), `theme` on backup widget URLs.
+ * Anything else is `undefined`.
  */
 export function getLinkTheme(url: string): LinkTheme | undefined {
   try {
-    const th = new URL(url).searchParams.get('th')
+    const params = new URL(url).searchParams
+    const th = params.get('th') ?? params.get('theme')
     return th === 'dark' || th === 'light' || th === 'system' ? th : undefined
   } catch (e) {
     return undefined
