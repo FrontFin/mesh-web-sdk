@@ -1,4 +1,4 @@
-import { getLinkStyle, getNumber } from './style'
+import { getLinkStyle, getLinkTheme, getNumber } from './style'
 
 describe('Test style utils', () => {
   test('verify function returns a style object', () => {
@@ -29,5 +29,17 @@ describe('Test style utils', () => {
     expect(getNumber(10, 11)).toBe(11)
     expect(getNumber(10, undefined)).toBe(10)
     expect(getNumber(1, 0)).toBe(0)
+  })
+
+  test('getLinkTheme reads the th param', () => {
+    expect(getLinkTheme('https://some.domain?th=dark')).toBe('dark')
+    expect(getLinkTheme('https://some.domain?th=light')).toBe('light')
+    expect(getLinkTheme('https://some.domain?th=system')).toBe('system')
+  })
+
+  test('getLinkTheme ignores missing, unknown and unparsable values', () => {
+    expect(getLinkTheme('https://some.domain')).toBeUndefined()
+    expect(getLinkTheme('https://some.domain?th=blue')).toBeUndefined()
+    expect(getLinkTheme('')).toBeUndefined()
   })
 })

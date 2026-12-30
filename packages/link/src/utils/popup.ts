@@ -1,5 +1,5 @@
 import { LinkStyle } from './types'
-import { getLinkStyle, getNumber } from './style'
+import { getLinkStyle, getLinkTheme, getNumber, LinkTheme } from './style'
 
 const popupId = 'mesh-link-popup'
 const backdropId = 'mesh-link-popup__backdrop'
@@ -7,7 +7,33 @@ const popupContentId = 'mesh-link-popup__popup-content'
 const stylesId = 'mesh-link-popup__styles'
 export const iframeId = 'mesh-link-popup__iframe'
 
-const getStylesContent = (style?: LinkStyle) => `
+// Link's page background, painted behind the safe-area padding so the inset
+// strips read as part of Link rather than a gap onto the backdrop.
+const LINK_BG_DARK = '#111318'
+const LINK_BG_LIGHT = '#f7f8fc'
+
+const mobileQuery = 'only screen and (max-width: 768px)'
+
+const getMobileBackground = (theme?: LinkTheme) => {
+  const bg = (color: string, query = mobileQuery) => `
+  @media ${query} {
+    #${popupContentId} {
+      background: ${color};
+    }
+  }`
+  if (theme === 'dark') return bg(LINK_BG_DARK)
+  if (theme === 'light') return bg(LINK_BG_LIGHT)
+  return (
+    bg(LINK_BG_LIGHT) +
+    bg(LINK_BG_DARK, `${mobileQuery} and (prefers-color-scheme: dark)`)
+  )
+}
+
+// Inside the iframe `env(safe-area-inset-*)` is always 0, so only the host page
+// can inset Link away from the status bar / home indicator of an edge-to-edge
+// webview (mobile padding below). The insets are non-zero only when the host sets `viewport-fit=cover`;
+// hosts that already inset their webview resolve them to 0, so nothing moves.
+const getStylesContent = (style?: LinkStyle, theme?: LinkTheme) => `
   body {
     position: fixed;
     left: 0;
@@ -66,7 +92,7 @@ const getStylesContent = (style?: LinkStyle) => `
     border-radius: ${getNumber(24, style?.ir)}px;
   }
 
-  @media only screen and (max-width: 768px) {
+  @media ${mobileQuery} {
     #${popupContentId} {
       height: 100vh;
       width: 100vw;
@@ -75,12 +101,17 @@ const getStylesContent = (style?: LinkStyle) => `
       max-height: 100%;
       min-height: 100%;
       border-radius: 0px;
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+        env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
     }
 
     #${popupContentId} iframe {
       border-radius: 0px;
     }
   }
+
+${getMobileBackground(theme)}
 
   @media only screen and (max-height: 710px) {
     #${popupContentId} {
@@ -108,7 +139,7 @@ export function addPopup(iframeLink: string): void {
   const styleElement = document.createElement('style')
   styleElement.id = stylesId
   const style = getLinkStyle(iframeLink)
-  styleElement.textContent = getStylesContent(style)
+  styleElement.textContent = getStylesContent(style, getLinkTheme(iframeLink))
   window.document.head.appendChild(styleElement)
 
   const popupRootElement = document.createElement('div')

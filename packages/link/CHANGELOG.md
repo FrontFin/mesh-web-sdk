@@ -8,6 +8,12 @@ Older releases are on [GitHub Releases](https://github.com/FrontFin/mesh-web-sdk
 
 ## [Unreleased]
 
+## [3.18.1] - 2026-12-30
+
+### Fixed
+
+- Full-screen Link on mobile now stays clear of the status bar and home indicator when the host page draws edge to edge (`viewport-fit=cover`), so the close button can be tapped.
+
 ## [3.18.0] - 2026-12-10
 
 ### Added
@@ -40,7 +46,8 @@ Older releases are on [GitHub Releases](https://github.com/FrontFin/mesh-web-sdk
 
 - Typing in Link works when Link opens over a react-aria modal on the host page.
 
-[Unreleased]: https://github.com/FrontFin/mesh-web-sdk/compare/3.18.0...HEAD
+[Unreleased]: https://github.com/FrontFin/mesh-web-sdk/compare/3.18.1...HEAD
+[3.18.1]: https://github.com/FrontFin/mesh-web-sdk/compare/3.18.0...3.18.1
 [3.18.0]: https://github.com/FrontFin/mesh-web-sdk/compare/3.17.0...3.18.0
 [3.17.0]: https://github.com/FrontFin/mesh-web-sdk/compare/3.16.0...3.17.0
 [3.16.0]: https://github.com/FrontFin/mesh-web-sdk/compare/3.15.3...3.16.0
