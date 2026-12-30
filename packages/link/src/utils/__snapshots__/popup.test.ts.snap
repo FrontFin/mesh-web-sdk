@@ -72,10 +72,25 @@ exports[`Popup tests addPopup should add correct popup 1`] = `
       max-height: 100%;
       min-height: 100%;
       border-radius: 0px;
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+        env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
     }
 
     #mesh-link-popup__popup-content iframe {
       border-radius: 0px;
+    }
+  }
+
+
+  @media only screen and (max-width: 768px) {
+    #mesh-link-popup__popup-content {
+      background: #f7f8fc;
+    }
+  }
+  @media only screen and (max-width: 768px) and (prefers-color-scheme: dark) {
+    #mesh-link-popup__popup-content {
+      background: #111318;
     }
   }
 
